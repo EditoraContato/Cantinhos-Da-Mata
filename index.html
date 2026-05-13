@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fauna Poética</title>
+    <style>
+        :root {
+            --bg-color: #F4F1EA;
+            --text-main: #2C3E2D;
+            --accent: #D96C4A;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            background-color: var(--text-main);
+            color: var(--bg-color);
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-family: 'Georgia', serif;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        /* Grid Home */
+        .home-view {
+            padding: 30px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+            transition: opacity 0.3s ease;
+        }
+
+        .animal-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .animal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .animal-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .animal-name {
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        /* Animal Details View (Hidden by default) */
+        .detail-view {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 250px;
+            background-color: #ddd;
+            border-radius: 20px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .poetry-quote {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--accent);
+            text-align: center;
+            margin: 20px 0;
+            padding: 0 20px;
+            border-left: 4px solid var(--accent);
+            border-right: 4px solid var(--accent);
+        }
+
+        .info-section {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .info-section h3 {
+            margin-bottom: 15px;
+            color: var(--accent);
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 5px;
+        }
+
+        .tag-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background: var(--bg-color);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fauna Poética</h1>
+        <p>Aponte a câmera, expanda a leitura.</p>
+    </header>
+
+    <!-- Menu Principal -->
+    <main id="home" class="home-view">
+        <!-- Os cartões são gerados pelo JavaScript -->
+    </main>
+
+    <!-- Detalhes do Animal -->
+    <section id="detail" class="detail-view">
+        <button class="back-btn" onclick="showHome()">← Voltar ao Índice</button>
+        
+        <img id="detail-img" class="hero-image" src="" alt="Animal">
+        <h2 id="detail-title" style="text-align: center; font-size: 2rem;"></h2>
+        
+        <div class="tag-container" id="detail-tags" style="justify-content: center; margin-top: 15px;">
+            <!-- Tags geradas dinamicamente -->
+        </div>
+
+        <div class="poetry-quote" id="detail-poetry"></div>
+
+        <div class="info-section">
+            <h3>Curiosidades da Natureza</h3>
+            <p id="detail-curiosity"></p>
+        </div>
+    </section>
+
+    <script>
+        // Banco de dados interativo do seu livro
+        const animais = [
+            { id: 'lobo', nome: 'Lobo Guará', icon: '🦊', bioma: 'Cerrado', img: 'https://images.unsplash.com/photo-1574149615525-46700c25a74e?auto=format&fit=crop&w=800&q=80', poesia: '"Pernas longas, cor de fogo, caminha o lobo num andar de jogo."', curiosidade: 'Diferente de outros lobos, ele é solitário. É o "semeador do Cerrado" pois espalha as sementes da fruta lobeira após se alimentar.' },
+            { id: 'onca', nome: 'Onça Pintada', icon: '🐆', bioma: 'Pantanal/Amazônia', img: 'https://images.unsplash.com/photo-1518709779341-56cf4535e94b?auto=format&fit=crop&w=800&q=80', poesia: '"Nas sombras da mata, um olhar que reluz, a rainha pintada que a floresta conduz."', curiosidade: 'Possui a mordida mais forte entre todos os felinos das Américas, capaz de perfurar até o casco de um jacaré ou jabuti.' },
+            { id: 'bicho-preguica', nome: 'Bicho Preguiça', icon: '🦥', bioma: 'Mata Atlântica', img: 'https://images.unsplash.com/photo-1579802016629-67310574765d?auto=format&fit=crop&w=800&q=80', poesia: '"Abraçado ao tempo, sem pressa de chegar, nas copas tão altas é o seu lugar."', curiosidade: 'A sua lentidão é uma tática de sobrevivência. Ao se moverem quase em câmera lenta, eles se tornam invisíveis para predadores como a Harpia.' },
+            { id: 'joao-barro', nome: 'João de Barro', icon: '🐦', bioma: 'Pampas/Cerrado', img: 'https://images.unsplash.com/photo-1595180425330-d3a3eb268a86?auto=format&fit=crop&w=800&q=80', poesia: '"Arquiteto do campo, com terra e amor, ergue sua casa o pequeno construtor."', curiosidade: 'Eles constroem o ninho sempre com a porta voltada para a direção oposta à das chuvas e ventos fortes da região.' },
+            { id: 'tamandua', nome: 'Tamanduá Bandeira', icon: '🐜', bioma: 'Cerrado', img: 'https://images.unsplash.com/photo-1620067645041-e940428580aa?auto=format&fit=crop&w=800&q=80', poesia: '"Focinho alongado, vassoura no chão, caçador sem dentes na imensidão."', curiosidade: 'Ele não tem dentes! Usa sua língua pegajosa de até 60 centímetros para capturar milhares de formigas e cupins por dia.' },
+            { id: 'peixe-boi', nome: 'Peixe-boi', icon: '🦦', bioma: 'Amazônia/Litoral', img: 'https://images.unsplash.com/photo-1588613254341-9231f8f3c4db?auto=format&fit=crop&w=800&q=80', poesia: '"Gigante das águas, sereia do rio, flutua em silêncio num doce vazio."', curiosidade: 'É o único mamífero aquático herbívoro do mundo. Pode comer até 10% do seu peso em plantas aquáticas todos os dias.' },
+            { id: 'jabuti', nome: 'Jabuti', icon: '🐢', bioma: 'Florestas Variadas', img: 'https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?auto=format&fit=crop&w=800&q=80', poesia: '"Passos pesados, carrega o lar, a sabedoria do tempo em seu caminhar."', curiosidade: 'Diferente das tartarugas, os jabutis vivem exclusivamente na terra e têm patas que lembram as de um elefante. Podem viver mais de 80 anos.' },
+            { id: 'papagaio', nome: 'Papagaio', icon: '🦜', bioma: 'Mata Atlântica', img: 'https://images.unsplash.com/photo-1552728089-57166b2628dd?auto=format&fit=crop&w=800&q=80', poesia: '"Cores vivas no ar, tagarela da mata, imita a vida na voz que relata."', curiosidade: 'Eles são monogâmicos, o que significa que geralmente escolhem um parceiro e ficam com ele por toda a vida.' }
+        ];
+
+        const homeDiv = document.getElementById('home');
+        const detailDiv = document.getElementById('detail');
+
+        // Renderiza a Home
+        animais.forEach(animal => {
+            const card = document.createElement('div');
+            card.className = 'animal-card';
+            card.onclick = () => showAnimal(animal);
+            card.innerHTML = `
+                <div class="animal-icon">${animal.icon}</div>
+                <div class="animal-name">${animal.nome}</div>
+            `;
+            homeDiv.appendChild(card);
+        });
+
+        // Mostra detalhes do animal selecionado
+        function showAnimal(animal) {
+            homeDiv.style.display = 'none';
+            detailDiv.style.display = 'block';
+            window.scrollTo(0,0);
+
+            document.getElementById('detail-img').src = animal.img;
+            document.getElementById('detail-title').innerText = animal.nome;
+            document.getElementById('detail-poetry').innerHTML = animal.poesia;
+            document.getElementById('detail-curiosity').innerText = animal.curiosidade;
+            
+            document.getElementById('detail-tags').innerHTML = `
+                <span class="tag">📍 ${animal.bioma}</span>
+                <span class="tag">Fauna Brasileira</span>
+            `;
+        }
+
+        // Volta para a Home
+        function showHome() {
+            detailDiv.style.display = 'none';
+            homeDiv.style.display = 'grid';
+        }
+    </script>
+</body>
+</html>
